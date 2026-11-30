@@ -11,7 +11,7 @@ You generate a standalone, IPPF-branded implementation pack a full project manag
 ## Arguments
 - `--donor <name>` (default `cerv`). Maps to `ane_package/proposals/donor_profiles/<name>.json`.
 - Optional baseline path (a proposal `handback.json` or a proposal pack folder).
-- `--mode amendment | closeout` runs one post-award mode (sections below) after Steps 1 and 2, instead of the pack build. No `--mode` = the pack build, unchanged.
+- `--mode amendment | closeout` runs one post-award mode (sections below) after Steps 1 to 3 (so it works on the awarded baseline), instead of the pack build. No `--mode` = the pack build, unchanged.
 
 ## Post-award modes (shared rule)
 Rules come from the signed grant agreement Ane or the PM supplies, never from memory or `load_profile`: lump-sum amendment rules, prior-approval duties, report deadlines and the records retention period. Each fact names its agreement article or reads `not found in source`; a gap is `[PM: insert X]`. Both modes write a separate workbook and never write `Implementation_Tracker.xlsx` (the PM's hand-edited file). The validators write nothing on a break; fix the extraction, never the check. Apply mel_wiki/wiki/concepts/edit-preservation-protocol.md when target file exists. Pass `ai_disclaimer_model="Claude <model actually running>"` to every builder.
