@@ -20,7 +20,8 @@ Read the call document itself; never take facts from `load_profile` (its eligibi
 Extract the call into the dict shape in `ane_package/proposals/qualify.py` (deadline and time zone each sourced or not found; `eligibility_facts` with `met` yes/no/verify; `ma_priorities_fit`: does the call's framing match MA-defined priorities, not only donor criteria; `eligibility_excludes`: whom the rules shut out, such as small or Global South partners; `recommendation` in pursue / hold pending verification / do not pursue; `decision_owner`, a named person or `[PM: insert decision owner]`).
 ```python
 from ane_package.proposals.qualify import build_qualification_brief
-build_qualification_brief(d, out_path, ai_disclaimer_model="Claude <model actually running>")
+build_qualification_brief(d, out_path, date_dmy="DD.MM.YYYY",
+                          ai_disclaimer_model="Claude <model actually running>")
 ```
 `QualificationError` stops on an unsourced fact, `pursue` with any `no`, or a missing owner. Tell Ane the recommendation is advisory; the owner decides.
 
