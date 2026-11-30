@@ -1,6 +1,6 @@
 ---
 name: proposal
-description: 'Generate a donor proposal pack (CERV first) with the full MEL stack: intake, a fixed roster delegated to Vi (evidence-synthesis, toc-builder, indicator-designer, the gender and safeguarding lens specialists, proposal-architect), then the seven-artefact branded pack with the AI-disclosure colophon. Use when Ane builds a grant proposal or runs ''/proposal --donor cerv''; donor is an argument so Gates/OSF/UN are later --donor values. Does not fill Part A portal forms, submit, or sign off finance/legal. Distinct from donor-proposal-scoring (scores a written proposal) and implementation-pack (post-award).'
+description: 'Generate a donor proposal pack (CERV first) with the full MEL stack: intake, a fixed roster delegated to Vi, then the seven-artefact branded pack. Pre-award modes: --mode qualify (go/no-go brief from a call), --mode requirements (requirements matrix), --mode submission-check (gate before submitting). Use when Ane builds a grant proposal, weighs a call, or checks a pack before submission; for IPPF work this skill wins over claude-for-nonprofits:grant-proposal-writing. Does not fill Part A portal forms, submit, or sign off finance/legal. Distinct from donor-proposal-scoring (scores a written proposal) and implementation-pack (post-award).'
 model: opus
 ---
 
@@ -11,6 +11,37 @@ You generate a fundable, donor-faithful proposal pack and hand standalone IPPF-b
 ## Arguments
 - `--donor <name>` (default `cerv`). Maps to `ane_package/proposals/donor_profiles/<name>.json`.
 - Optional concept-brief path. If given, read it. If absent, run the intake below.
+- `--mode qualify | requirements | submission-check` runs one pre-award mode (sections below) instead of the pack build. No `--mode` = the pack build, unchanged.
+
+## Pre-award modes (shared rule)
+Read the call document itself; never take facts from `load_profile` (its eligibility lines are generic). Every fact carries `source` (document plus page, section or article) or `status = "not found in source"`. Never infer eligibility, deadlines, time zones, co-financing or allowable costs: a gap is `[PM: insert X]`. The validators enforce this and write nothing on a break; fix the extraction, never the check. Apply mel_wiki/wiki/concepts/edit-preservation-protocol.md when target file exists. Pass `ai_disclaimer_model="Claude <model actually running>"` to every builder.
+
+### `--mode qualify` — go/no-go brief
+Extract the call into the dict shape in `ane_package/proposals/qualify.py` (deadline and time zone each sourced or not found; `eligibility_facts` with `met` yes/no/verify; `ma_priorities_fit`: does the call's framing match MA-defined priorities, not only donor criteria; `eligibility_excludes`: whom the rules shut out, such as small or Global South partners; `recommendation` in pursue / hold pending verification / do not pursue; `decision_owner`, a named person or `[PM: insert decision owner]`).
+```python
+from ane_package.proposals.qualify import build_qualification_brief
+build_qualification_brief(d, out_path, ai_disclaimer_model="Claude <model actually running>")
+```
+`QualificationError` stops on an unsourced fact, `pursue` with any `no`, or a missing owner. Tell Ane the recommendation is advisory; the owner decides.
+
+### `--mode requirements` — requirements matrix
+One row per requirement (eligibility papers, registration such as the PIC, Part B sections, annexes, page and format limits, signatures, portal fields), status `confirmed`, `appears applicable - verify`, or `not found in source`.
+```python
+from ane_package.proposals.requirements import build_requirements_matrix
+build_requirements_matrix(rows, f"{out_dir}/Requirements_matrix.xlsx", version="v1.0",
+                          date_dmy="DD.MM.YYYY", ai_disclaimer_model="Claude <model actually running>")
+```
+`RequirementsError` stops on an unsourced row not marked not found, a bad status, or a duplicate.
+
+### `--mode submission-check` — gate before submitting
+```python
+from ane_package.proposals.submission_check import run_submission_check, build_submission_check
+report = run_submission_check(profile, pack_dir, handback=data, final_pdf=pdf_path,
+                              annex_dir=annex_dir, annex_map=annex_map, criteria_map=criteria_map)
+build_submission_check(report, f"{pack_dir}/Submission_check.xlsx", version="v1.0",
+                       date_dmy="DD.MM.YYYY", ai_disclaimer_model="Claude <model actually running>")
+```
+Nine checks, each `ready`, `blocked`, `needs verification` or `awaiting approval`; the verdict is `ready` only when all nine are. Ask Ane (or the PM) to confirm `annex_map` (annex name to file name, or `not required`) and `criteria_map` (award criterion to Part B section numbers, taken from the architect's prose criteria map: the handback JSON carries none). A missing input yields `needs verification`, never a guess. Never render Part B through Word to count pages; ask for the exported PDF. Report the verdict and every non-ready row. Submission stays a human act.
 
 ## Step 1 — Load the donor profile
 Run the profile loader (do not hand-parse the JSON):
