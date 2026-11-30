@@ -1,6 +1,6 @@
 ---
 name: proposal
-description: 'Generate a donor proposal pack (CERV first) with the full MEL stack: intake, a fixed roster delegated to Vi, then the seven-artefact branded pack. Pre-award modes: --mode qualify (go/no-go brief from a call), --mode requirements (requirements matrix), --mode submission-check (gate before submitting). Use when Ane builds a grant proposal, weighs a call, or checks a pack before submission; for IPPF work this skill wins over claude-for-nonprofits:grant-proposal-writing. Does not fill Part A portal forms, submit, or sign off finance/legal. Distinct from donor-proposal-scoring (scores a written proposal) and implementation-pack (post-award).'
+description: 'Generate a donor proposal pack (CERV first): intake, a fixed MEL roster via Vi, then the seven-artefact branded pack. Pre-award modes: --mode qualify (go/no-go brief), --mode requirements, --mode submission-check. Use when Ane builds a grant proposal, weighs a call, or checks a pack before submission; for IPPF work this skill wins over claude-for-nonprofits:grant-proposal-writing, and qualify over claude-for-nonprofits:funder-and-grant-research for a go/no-go on a call. Does not fill Part A forms, submit, or sign off finance/legal. Distinct from donor-proposal-scoring (scores a written proposal) and implementation-pack (post-award).'
 model: opus
 ---
 
