@@ -154,6 +154,8 @@ If any uncommitted file is unrelated to the current session's work and looks mid
 **Side-effect write — QA rejection log (project-aware).**
 Run this only after the gates pass, just before staging. If this session ran Ann/Vi orchestration (any qa_block was produced) AND `agent-improvements/qa-rejection-log.md` exists, append one row per orchestrated run: Date, Task slug, overall_verdict, Re-delegations (count), Rejection/flag reasons (≤15 words each, semicolon-separated, `—` if the verdict was a clean PASS). `/improve-system` reads this log to detect recurring failure patterns and trend the rejection rate. Stage the file you just wrote with the rest of the commit. Skip silently if no qa_block was produced or the log file is absent.
 
+**Standalone QA verdicts (added 2026-12-01).** A `/check-deliverable` run also produces a qa_block, and it earns a row the same way: Date, the deliverable's file stem as Task slug, overall_verdict, Re-delegations `0`, and Reasons opening with the tag `[standalone]`. `/check-deliverable` itself stays read-only; this skill writes the row. Tagged rows form their own case set and are never pooled with orchestration rows, because a single-file check has no Vi, no specialists and no review cycle (source: /grade-system 2026-12-01, move 1).
+
 **Stage explicitly.**
 Add files by name (`git add path/to/file path/to/other`), including the QA log if you just wrote it. Never use `git add -A` or `git add .` — these sweep gitignored runtime state, OS metadata, and unrelated WIP into commits.
 
