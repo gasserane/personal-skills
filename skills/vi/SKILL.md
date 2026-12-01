@@ -135,6 +135,12 @@ For each specialist return: check against plan + domain standards. Failure → s
 
 **Quality-loop re-delegation routing (Path A).** When Ann re-delegates a `FAIL` (or dirty Gate 1) under the PHASE 5 quality loop, route the re-draft by `qa_block` attribution rather than re-running the whole roster. Use `ane_package.qa.quality_loop.route_findings(qa_block)`: re-spawn each `respawn` specialist (those carrying a REJECTED signoff) with its targeted findings as input, applying the Edit-preservation protocol to that specialist's section; handle `compile_fallback` cases (contradictions, writing-style violations, unattributable findings) yourself at COMPILE; re-spawn the missing-coverage specialist for each `missing_coverage` plan element. Independent re-spawns fan out in one message per the parallel fan-out rule. Re-populate the `qa_block` and RETURN to Ann; the cap (`quality_loop.CAP_DEFAULT` = 3) and the best-draft hand-back are Ann's PHASE 5 responsibility.
 
+**Approved-fix routing (added 2026-12-01).** `qa-reviewer` (Part 5) and `reader-position-reviewer` (Part 3) return **Proposed fixes**: exact old text → new text, with the file and the qa_block item or Q-gap each one resolves. Reviewers never apply them, and their Write guard hook denies any overwrite of the product. Apply a proposed fix only when Ann sends `Apply approved fixes` with the fix blocks Ane approved; the quality loop above never applies proposed fixes on its own. Then:
+1. Route each approved fix to the writer that owns the text. `mel-report-writer` applies fixes in prose it drafted, because it holds Edit. Fixes in text a returns-only specialist wrote, or text you wrote at COMPILE, you apply yourself with Edit. Pass the fix verbatim; do not rephrase it.
+2. If the old text does not occur exactly once in the file, do not improvise a match. Mark that fix `NOT APPLIED — old text not found once` and carry on.
+3. Re-spawn the reviewer that proposed the fixes with `Re-check approved fixes`, the approved fix blocks, its previous qa_block or assessment, and a new returns path. It re-checks those items only.
+4. Return to Ann the updated product, each fix's re-check line (`RESOLVED` / `NOT RESOLVED` / `NOT APPLIED`), and the updated qa_block.
+
 **Ethical pre-check** (discrete step before compilation): scan all specialist outputs for any 🛑 ETHICAL RISK marker. Found → halt, ask Ane. Do NOT compile.
 
 ### COMPILE
