@@ -118,7 +118,7 @@ BRANCH INTEGRITY
   ✅ Branch matches + commits ahead of origin/main verified
   OR  ⚠️  SUSPICIOUS — [findings]; commit/push held pending Ane's confirmation
 ```
-**SUSPICIOUS is not a verdict — inspect before you repeat the script's advice.** The script's own recovery text (`cherry-pick`, `reset --hard`, `push --force-with-lease`) is written for a loop hijack and is destructive. Two of its three symptoms fire just as readily on a second Claude Code session committing the repo's own work, and on a repo that commits to `main` by design, which this one does. So before surfacing anything, run `git show --stat <sha>` on every commit it flagged and say plainly whether the content is work this session recognises. Never pass the reset advice through to Ane as the recommendation unless the script reports loop markers. Evidence (2026-07-31): commit `29d2a31` landed on `main` mid-wrap-up, unauthored by the session; it held exactly the six files sitting uncommitted moments earlier, so it was a parallel session, and `reset --hard` would have destroyed an evening of real work that was never at risk.
+**SUSPICIOUS is not a verdict — inspect before you repeat the script's advice.** The script's own recovery text (`cherry-pick`, `reset --hard`, `push --force-with-lease`) is written for a loop hijack and is destructive. So before surfacing anything, run `git show --stat <sha>` on every commit it flagged and say plainly whether the content is work this session recognises. Never pass the reset advice through to Ane as the recommendation unless the script reports loop markers. Background: `<skill-dir>/references/git-recovery.md`.
 
 If both checks pass, state the branch you are about to commit to and continue.
 
@@ -174,7 +174,7 @@ EOF
 ```
 
 **Push.**
-Run `git push`. If the branch has no upstream, set it: `git push -u origin <branch>`. If push is rejected because the remote is ahead, run `git pull --rebase` then `git push` — never `--force` from this skill. If push hangs (times out) or fails with a credential/authentication prompt error — Git Credential Manager cannot prompt in a Claude Code session — retry through the GitHub CLI's stored token — but **reset the helper chain first**: `git -c "credential.helper=" -c "credential.helper=!gh auth git-credential" push`. The empty `credential.helper=` is load-bearing. `-c` APPENDS to the inherited chain rather than replacing it, so the plain `git -c "credential.helper=!gh auth git-credential" push` form leaves Git Credential Manager first in line and hangs on GCM exactly as the unmodified push did (observed twice, 2026-07-27, each hanging past a 2-3 min timeout; the reset form then pushed in seconds). Confirm the token exists before blaming the network: `gh auth status` should show a `gho_` token carrying the `repo` scope. Diagnose fast rather than waiting on a timeout: `GIT_TERMINAL_PROMPT=0 git -c credential.interactive=never push` fails immediately with "cannot prompt" when credentials are the cause. A timed-out push never loses the commit; check `git log "@{u}.."` before re-committing (see the `reference_git_push_credential_hang` memory, 2026-07-16). **Before any retry after a timeout, kill the stale `git.exe` processes the timed-out attempt left behind** — they hold the connection/lock and block every retry until cleared (proven 3x on 2026-07-16/17): `for pid in $(tasklist //FI "IMAGENAME eq git.exe" //FO CSV | tail -n +2 | cut -d',' -f2 | tr -d '"'); do taskkill //PID $pid //F; done`, then push again.
+Run `git push`. If the branch has no upstream, set it: `git push -u origin <branch>`. If push is rejected because the remote is ahead, run `git pull --rebase` then `git push` — never `--force` from this skill. If a push hangs, times out, or is rejected, read `<skill-dir>/references/git-recovery.md` before retrying.
 
 **Confirm in the report.**
 Append:
@@ -205,29 +205,13 @@ Reply with the numbers to run, or enter to skip.
 
 If only one loop triggers, ask its own one-line prompt directly. If none trigger, say nothing and end the wrap-up. Run accepted loops in the order 1, 2, 4, 3. Loop 3 runs last by design (the vault may be unreachable and it is the least critical); Loop 4 writes only to the work-folder repo, so it is safe to run before Loop 3.
 
-### Loop 1 — Skill-improvement capture (inline fix, this session)
+**Where the steps are.** The sections below hold each loop's trigger and standing rules. The steps, write rules and confirm blocks are in `<skill-dir>/references/follow-ups.md`. Read a loop's section there only when Ane accepts that loop, and before writing anything for it. If the file is missing (older install), say so and skip the loop.
 
-Captures a **single-session, generalizable improvement to a skill that was actually used this session**: a gotcha that will recur, a missing step that caused rework, or a newly-proven capability the skill does not yet document.
+### Loop 1 — Skill-improvement capture (inline fix, this session)
 
 **Trigger.** A skill ran this session AND a concrete, generalizable change to it would have saved time or prevented an error this session. Do NOT trigger for project-specific facts (those go to auto-memory, not the skill), for trivia, or for recurring cross-session patterns (those are `/improve-system`'s job).
 
-**On accept, per confirmed skill:**
-1. Edit the skill's **repo clone**, never the live `~/.claude/skills/<name>` junction (the SessionStart `npx skills add` overwrites the junction from the repo). For Ane's skills the clone is `~/OneDrive/GitHub/personal-skills/skills/<name>/SKILL.md`; a third-party skill lives in its own repo.
-2. Apply `edit-preservation`: scope-bounded, add rather than rewrite, every line outside the change byte-identical.
-3. Commit + push that repo (single-quoted heredoc message, conventional prefix, `Co-Authored-By` footer per CLAUDE.md).
-4. **Sync the work-folder mirror** when one exists at `.claude/skills/<name>/SKILL.md`: copy the new content over it and commit it in the work-folder repo, so web sessions are not left stale.
-5. **Going live.** No lock-regen and no in-repo install, for any skill, core or not (rewritten 2026-10-13: the `.agents/skills` stores are retired and the harness no longer reads them, work-folder commit 432f2d82). `check_skill_repo_chain` now compares the live `~/.claude/skills/<name>/SKILL.md` to the clone for every first-party skill; once step 3 has committed and pushed the clone, a lagging live copy reports as a pass with a self-heal note, and the next SessionStart refresh makes it live. Refresh in-session only when you will re-invoke the edited skill later in the same session: `npx -y skills add gasserane/personal-skills --global --agent claude-code -y` (the SessionStart hook's own command). NEVER `--all` — it installs to every known agent and recreates the retired `.agents/skills` stores. NEVER a project-mode install from the repo root — checked 2026-10-13: `--agent claude-code` without `--global` writes `.claude/skills/` copies plus a `skills-lock.json` into the current directory, dirtying the clone.
-6. The change goes live on the **next session start** (the `--global` install pulls the repo). Say so.
-
-**Confirm.** If any skill was updated, append to the report:
-```
-SKILL IMPROVEMENTS
-  ✅ <skill> — <one-line change> (committed <sha>, live next session)
-```
-
 ### Loop 2 — Skill-fit scan (should a skill have done this work?)
-
-Looks at the *type of work* the session contained, classifies it into one of three outcomes, and hands Ane the matching follow-up. It writes nothing except an opt-in backlog line.
 
 **Trigger.** The session involved a structured, multi-step piece of work that will plausibly **recur** for Ane. Skip for one-off bespoke work, trivia, pure conversation, debugging, or system plumbing. First, check the work against the installed skill list and the routing lanes in the project CLAUDE.md (§ Skill routing). Then classify into exactly one:
 
@@ -237,70 +221,23 @@ Looks at the *type of work* the session contained, classifies it into one of thr
 
 **Bias toward no.** Skill proliferation is a real cost — the project CLAUDE.md warns against competing skills and glossaries. Surface the **single** highest-value outcome only; a second only when both are clearly distinct and strong. When in doubt, say nothing. If the ENHANCE gap is small and Ane already accepted an inline fix in Loop 1, do not raise it again here — Loop 2 ENHANCE is for an improvement she would rather scope into its own session.
 
-**What to produce.**
 - For **ALREADY COVERED**: the pointer only — name the skill, its trigger phrase, and the one line Ane should type next time. No plan, no prompt. Stop there.
-- For **NEW** and **ENHANCE**, produce all of:
-  1. **Signal** in one line: `[NEW: <proposed-skill-name> | ENHANCE: <existing-skill>] — <the recurring work> — <why a skill or the improvement beats doing it by hand>`. For ENHANCE, also state the precise gap: what the skill does now, what it failed to do this session, and what "perfect fit" would look like.
-  2. **Plan** in 3 to 6 steps: scope and trigger phrases (NEW) or the exact change and where it lands in the skill file (ENHANCE); which existing skills or agents it composes with or sits beside, named, to prove it is not a duplicate; the build route (`skill-creator` for a focused skill or change, or `superpowers:brainstorming` → `writing-plans` → `writing-skills` for a larger build); the clone path `~/OneDrive/GitHub/personal-skills/skills/<name>/`; and the close-out (run `/test`, commit and push the clone, sync the work-folder mirror at `.claude/skills/<name>/`, live next session).
-  3. **Start prompt** — a fenced, self-contained prompt Ane can paste into a fresh session. It names the skill and its one job (NEW) or its one improvement (ENHANCE), states the build skill to invoke first, gives the clone path, states explicitly how it differs from the nearest existing skill so the new session does not rebuild or duplicate, and ends with "run /test, then commit and push both surfaces".
 
-**Optional stash (NEW and ENHANCE only).** This is the one write in Loop 2, and it lands *after* the Phase 4 commit, so it must commit itself rather than be left orphaned. Offer once, default no: `Save this to the skill-ideas backlog? (y/n)`. On yes: append the signal, plan, and start prompt to `agent-improvements/skill-ideas-backlog.md` (apply `edit-preservation`; create with an `# Skill ideas backlog` heading if absent), then stage, commit, and push that one file in the work-folder repo. Do not leave it uncommitted.
-
-**Confirm.** Append only the line(s) that apply to the report:
-```
-SKILL OPPORTUNITY
-  💡 ALREADY COVERED: /<skill> does this — trigger "<phrase>"; use it next time
-  💡 NEW <proposed-name>: <one-line opportunity> — plan + start prompt below
-  💡 ENHANCE <skill>: <gap in one line> — improvement + plan + start prompt below
-```
-For NEW and ENHANCE, print the plan and start prompt under the report.
+For **NEW** and **ENHANCE**, if Ane accepts, read Loop 2 in `<skill-dir>/references/follow-ups.md` before producing the signal, plan and start prompt.
 
 ### Loop 3 — Post-deliverable learning capture (human learning, runs last)
 
-Feeds *Ane*, not the system. Runs last because the vault may be unreachable and it is the least critical loop; a skip or an unreachable vault must never affect the safety-critical commit, which already completed in Phase 4.
-
 **Trigger.** This session produced a substantive deliverable (an analytic, evaluation, knowledge, SRHR, or structured output Ane will use or send) AND the Obsidian vault is reachable at `OBSIDIAN_VAULT_ROOT` (`C:/Users/AGasser/OneDrive/Ane Obsidian Vault`). Skip for pure maintenance, debugging, or system-plumbing sessions, and skip on web / off-device where the vault is not provisioned.
-
-**On accept.** Run the `journal-reflection` **Post-deliverable capture** mode (the three questions: what it taught you about the work; what you would do differently; one thing to carry forward) and append the answers to `5 JURNAL/Learning/deliverable-learning-log.md` per that skill's File-placement rule (running log, edit-preservation, create with frontmatter if absent). Do not auto-answer the prompts; her words go in verbatim.
-
-**Confirm.** If a capture was written, append to the report:
-```
-LEARNING CAPTURE
-  ✅ Appended to 5 JURNAL/Learning/deliverable-learning-log.md
-```
 
 ### Loop 4 — Token-cost actual capture (closes the calibration gap)
 
-Graduates this session's `cost-calibration-log.md` row from an estimate to a firm actual. The agent cannot read its own token count (Claude Code does not expose per-run counts to the agent), so an Ane paste is the only capture path, and it must run before the terminal closes or the row graduates to `not observed` after 14 days.
-
 **Trigger.** The session appended, or should have appended, a row to `agent-improvements/cost-calibration-log.md`: a COMPLEX `/ann` run, or a system-improvement session (`/grade-system`, `/system-audit`, wiki expansion, specialist deployment, harness or P1/P2 budget work). Skip for conversation, trivia, light edits, and any session with no calibration row.
-
-**Where rows go.** The log's table is deliberately its LAST section (restructured 2026-08-05): append new rows at the end of the file and they land inside the table by construction. Do not insert rows above the narrative sections.
 
 **It re-triggers on every wrap-up, not only the first.** A figure pasted mid-session goes stale the moment work continues. On 2026-07-29 the row was written at 210k, then the session ran on to 269k through a branch move, a script fix and a second wrap-up, so the log understated that run by about a quarter and nothing flagged it. When a row for this session already carries a firm actual, do NOT treat the loop as done: offer it again, naming the figure already captured and the work done since, and on accept overwrite that row's `Actual` and `Variance` in place. Never append a second row for the same run. The last paste before the terminal closes is the true one.
 
-**A row dated today is not necessarily THIS session's row.** Ane runs parallel sessions and each wraps up independently, so a same-day row may belong to a different slice of work entirely. Before updating any row, read its Notes cell and confirm it describes what this session actually did. On 2026-07-31 a parallel session appended a row for a short tail session, whose own note says it covers only the post-`/clear` tail; overwriting it with this session's much larger figure would have destroyed one real measurement and mis-stated another. **The test is the slice, not the date.** Same slice: update in place. Different slice: append a new row, and note in both Notes cells that they are siblings from concurrent sessions. When you cannot tell which, ask Ane rather than guess — the factual-reliability rule covers cost figures too.
-
 **Order (added 2026-11-27, /improve-system Run 9 item 4).** The `/cost` paste that stamps the row is taken after the handoff write and the row write, as the last act of the wrap-up. A figure pasted earlier is written as `floor, pre-tail` and offered for re-paste. Evidence: a row stale by 2.5x within 75 minutes (2026-09-12) and a close-out tail that was 47% of the session (2026-09-19).
 
-**Notes cell (added 2026-11-27, Run 9 item 9).** The Notes cell carries numbered calibration signals: what went wrong, what was misdiagnosed, what was fixed at source, one numbered clause each. A row with a cost figure and no signals is a cost record, not a calibration row. Evidence: rows before 2026-10-14 carried signals in 38% of cases, rows after in 3%, because no surface asked for them.
-
-**On accept.** Ask Ane to paste the `/cost` block (context tokens used, `$` cost, cache %, duration). Then:
-1. Identify the cost-calibration row(s) this session opened, matched by task slug and today's date. A row that already holds a firm actual from an earlier wrap-up in the same session is updated, not duplicated.
-2. **One row:** write the pasted figure to that row's `Actual`, then compute `Variance` against its `Estimated band` (flag `⚠️ over-band` at actual ≥ 1.5× the upper bound). Update the row in place with Edit (apply `edit-preservation`; touch only that row).
-3. **More than one row:** the `/cost` total is the session sum, not per-task. Ask Ane for the rough split. If she gives one, write each row. If not, record the total against the largest-scope row, annotate the others `[shared session total — see <slug>]`, and never write a fabricated per-row figure (factual-reliability rule).
-4. Refresh the log's variance-summary counts if the file maintains them (total rows, firm-observed count, over-band count).
-5. Stage, commit, and push this one file in the work-folder repo. It lands after the Phase 4 commit, so it commits itself (single-quoted heredoc message, conventional prefix, `Co-Authored-By` footer per CLAUDE.md).
-
-**Attribution note (measured 2026-08-04).** The `/cost` panel RESETS across `/clear` (observed in one terminal: the next thread's total started again from zero after `/clear`). A pasted figure therefore covers the current thread only, back to the last `/clear` or terminal start.
-
 **On skip.** Leave the row(s) as `[pending — Ane: paste from terminal]`; the 14-day rule graduates them to `not observed` at the next Li CURATE.
-
-**Confirm.** If an actual was written, append to the report:
-```
-COST ACTUAL
-  ✅ <task-slug> — actual <Nk> vs est <band> (<variance>); committed <sha>
-```
 
 ## Phase 6 — Continuation handoff (automatic)
 
