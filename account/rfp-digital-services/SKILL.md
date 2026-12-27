@@ -1,6 +1,6 @@
 ---
 name: rfp-digital-services
-description: "Use this skill whenever a user wants to write, draft, prepare, or develop a Request for Proposal (RFP), Terms of Reference (ToR), or procurement brief for digital development services — including software tools, data platforms, dashboards, AI-powered systems, websites, or any technology product commissioned from an external vendor. Triggers include: \"help me write an RFP\", \"I need to procure a tool\", \"how do I brief a developer\", \"we want to commission a digital system\", \"draft a ToR for a tech consultancy\", \"we need a call for proposals for our platform\", or \"help me describe what we need built\". Always conduct a structured interview before drafting. Use with the docx skill when a Word document output is requested. Not for drafting or grading a general consultancy ToR, or for scoring supplier offers — both handled in Claude Code (tor-procurement; selection-toolkit or procurement-offer-review).\n"
+description: "Use this skill whenever a user wants to write, draft, prepare, or develop a Request for Proposal (RFP), Terms of Reference (ToR), or procurement brief for digital development services — including software tools, data platforms, dashboards, AI-powered systems, websites, or any technology product commissioned from an external vendor. Triggers include: \"help me write an RFP\", \"I need to procure a tool\", \"how do I brief a developer\", \"we want to commission a digital system\", \"draft a ToR for a tech consultancy\", \"we need a call for proposals for our platform\", or \"help me describe what we need built\". Always conduct a structured interview before drafting. Use with the ippf-brand skill when a Word document output is requested. Not for drafting or grading a general consultancy ToR, or for scoring supplier offers — both handled in Claude Code (tor-procurement; selection-toolkit or procurement-offer-review)."
 ---
 
 # RFP for Digital Development Services
@@ -21,7 +21,7 @@ Ask the user:
 
 > "Would you like the RFP as a Word document (.docx), as an inline draft in chat, or both?"
 
-If Word → apply the docx skill after drafting. Font: Book Antiqua 11pt.
+If Word → apply the `ippf-brand` skill after drafting. It sets the font (Barlow Medium 11 pt), logo, footer and colours. If `ippf-brand` is not available, apply the docx skill and tell the user that the file is not branded.
 If inline → produce the full RFP as structured markdown in the conversation.
 
 ---
@@ -120,6 +120,19 @@ Tell the user:
 
 ---
 
+### Block 7: Artificial intelligence (AI)
+
+21. **Will the tool use AI, or are you open to vendors proposing it?**
+    *(Yes / No / Open. If no, the RFP says so and you can skip questions 22 and 23.)*
+
+22. **What may the AI do, and what must a person always check or decide?**
+    *(e.g. "AI may suggest a category for each document. A staff member confirms it before it is saved.")*
+
+23. **May the vendor or its AI provider use your data to train AI models?**
+    *(Default: no. This matters most if the tool holds personal or sensitive data.)*
+
+---
+
 ## Step 2: Draft the RFP
 
 Once the user has answered the interview questions (partial answers are fine — flag gaps explicitly in the draft), produce the RFP using this structure. Do not deviate from the structure — each section serves a specific purpose for vendors.
@@ -175,6 +188,7 @@ State the non-negotiable technical constraints:
 - Security standards: reference OWASP or ISO 27001 if applicable
 - Accessibility: browser, mobile, bandwidth requirements
 - Scalability: expected growth in users or data volume
+- AI: whether AI is allowed. If it is, vendors must name the models and providers, say where data is processed, explain how people check the outputs, confirm that client data is not used for training, and state who meets each duty under the EU AI Act. Transparency duties (Article 50) have applied since 2 August 2026 (checked on 27 December 2026; search for the current rules before you use this date)
 
 If you do not know the answer to a specific technical question, state: "Vendors should advise on [topic] and justify their recommendation."
 
@@ -258,6 +272,7 @@ Proposals must include:
 6. Proposed timeline with milestones
 7. Confirmation of insurance coverage
 8. Any assumptions or clarification questions
+9. AI statement: any AI in the tool, and any AI used to build it or to write the proposal
 
 State the submission format (PDF, email, portal), the deadline, and the contact point.
 
@@ -295,6 +310,7 @@ Before presenting the draft to the user, run this internal check:
 - [ ] Ongoing costs are addressed
 - [ ] IP ownership is explicit
 - [ ] GDPR obligations are included if personal data is involved
+- [ ] AI use is allowed with conditions, or ruled out, in clear words
 - [ ] Payment is linked to milestones, not time
 - [ ] Evaluation criteria are stated
 - [ ] Proposal submission requirements are specific and complete
