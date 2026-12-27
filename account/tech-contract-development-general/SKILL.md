@@ -37,7 +37,7 @@ Ask these questions before writing any contract text. You can ask them all at on
 1. Who are the two parties? (Full legal names, registration numbers if known, country of registration)
 2. What is the vendor being contracted to deliver? (Software, data tool, platform, website, advisory service — be specific)
 3. Who will own the IP in the outputs? (Client, vendor, or shared — if unsure, the default should be client)
-4. What data will the vendor handle? Does it include personal data about identifiable individuals?
+4. What data will the vendor handle? Does it include personal data about identifiable individuals? Will any of it be stored in, or accessed from, a country outside the European Economic Area (EEA)? Will the deliverable use artificial intelligence (AI)?
 5. What is the approximate contract value and currency?
 6. What country's law should govern the contract? (Default: the client organisation's country of registration)
 7. Is there a funding source that must be named? (Donors, grants, or restricted funds often require explicit citation)
@@ -54,6 +54,9 @@ Before drafting, note the governing law from question 6 and flag the following j
 
 **EU / EEA (including Belgium, France, Netherlands, etc.):**
 - GDPR Article 28 compliance is mandatory if personal data is processed. Include a full DPA.
+- If personal data leaves the EEA, or is accessed from outside it, GDPR Chapter V applies. See clause 8.
+- If the deliverable includes AI, the EU AI Act may apply. See section 1.6.
+- Under Belgian law, a transfer of software rights needs more detail than the word "assigns". See clause 7.
 - Non-compete clauses for service providers (not employees) must be reasonable in scope, duration, and geography to be enforceable. Absolute prohibitions are void in most EU jurisdictions.
 - Standard arbitration bodies: CEPANI (Belgium), ICC (international), DIS (Germany), LCIA (UK/international).
 
@@ -96,11 +99,13 @@ Every technology services contract must include these sections. Do not omit any.
 - (b) pre-existing materials the vendor brings in (define these explicitly)
 - (c) modifications to pre-existing materials
 
-If IP is assigned to the client, the clause must use the word "assigns" not "licenses." If the vendor retains pre-existing IP, the client must receive a perpetual, royalty-free, irrevocable licence to use it as embedded in the deliverables.
+If IP is assigned to the client, the clause must use the word "assigns" not "licenses." Under Belgian law this word is not enough when the author is a person, such as a freelance developer. The contract must be in writing and state each mode of exploitation, its scope, the fee and the duration ([Belgian economy ministry guidance](https://economie.fgov.be/en/themes/intellectual-property/intellectual-property-rights/copyright-and-related-rights/copyright/intellectual-property-software/creation-computer-program/can-author-software-transfer)). If the vendor is a company, it must also warrant that it holds these rights from its own staff and freelancers. If the vendor retains pre-existing IP, the client must receive a perpetual, royalty-free, irrevocable licence to use it as embedded in the deliverables.
 
 **8. Data Protection** — If personal data is involved:
 - In the EU/EEA/UK: include a full GDPR Article 28-compliant DPA, either in the body or as an annex.
-- Minimum content of the DPA: purpose limitation, data subject rights procedure, sub-processor restrictions, security obligations, breach notification timeline (72 hours to notify client; client then notifies regulator within 72 hours), deletion/return on termination.
+- Minimum content of the DPA: purpose limitation, data subject rights procedure, sub-processor restrictions, security obligations, breach notification timeline, deletion/return on termination.
+- Breach notification: under GDPR Article 33(2) the vendor must tell the client "without undue delay". Recommend a fixed limit of 24 hours after the vendor becomes aware, with further details later. The 72 hours are the client's own deadline to notify the regulator, so never give the vendor 72 hours. EU lawmakers are discussing changes to this deadline: check the current rule before you draft.
+- Transfers outside the EEA: name the countries, including those of sub-processors and remote support staff. State the legal basis: an adequacy decision, or the European Commission's standard contractual clauses (2021/914) with a transfer impact assessment. If there is no legal basis, prohibit the transfer.
 - In other jurisdictions: include equivalent obligations as a matter of good practice, citing applicable local law where it exists.
 
 **9. Confidentiality** — Mutual or asymmetric; duration (typically 3–5 years post-termination); carve-outs for public domain, pre-existing knowledge, and legal compulsion.
@@ -146,6 +151,20 @@ If the deliverable includes software:
 
 ---
 
+### 1.6 AI components
+
+If the deliverable includes AI, or the vendor uses AI to produce it, the contract must state:
+
+- Which AI models and providers are used, and that the vendor needs written approval to change them.
+- That client data is not used to train any AI model without written permission.
+- Where the AI provider processes the data. Treat the provider as a sub-processor if it handles personal data.
+- Which outputs a person must check before use, and who does this.
+- Who meets each duty under the EU AI Act: the vendor as provider, or the client as deployer (the organisation that uses the system).
+
+EU AI Act dates, checked on 27 December 2026: transparency duties (Article 50) have applied since 2 August 2026. Duties for stand-alone high-risk systems (Annex III) apply from 2 December 2027. Search for the current dates before you use them.
+
+---
+
 ## Section 2: Review and Redline Mode
 
 ### 2.1 Read the full document first
@@ -163,7 +182,7 @@ Before reviewing, ask the user:
 
 These answers determine which checks are mandatory vs. advisory.
 
-### 2.3 Run the 20-point review checklist
+### 2.3 Run the review checklist
 
 For each item, state: **Present and adequate / Present but weak / Missing**.
 
@@ -187,11 +206,14 @@ For each item, state: **Present and adequate / Present but weak / Missing**.
 - [ ] Pre-existing IP defined and licensed to client for use within deliverables
 - [ ] Deployment restrictions present (if applicable to the tool's sensitivity)
 - [ ] Source code / repository access and transfer defined
+- [ ] Under Belgian law: modes of exploitation, scope, fee and duration stated for transferred rights
+- [ ] AI components covered as in section 1.6 (if AI is used)
 
 **Data protection**
 - [ ] Data protection obligations present and proportionate to governing law
 - [ ] Sub-processor restrictions present (if personal data involved)
-- [ ] Breach notification timeline stated (≤72 hours for GDPR-governed contracts)
+- [ ] Vendor must report a breach to the client without undue delay, with a fixed limit well under 72 hours (24 hours recommended)
+- [ ] Transfers outside the EEA prohibited, or listed with their legal basis (if personal data involved)
 - [ ] Data deletion/return on termination specified
 
 **Risk and governance**
