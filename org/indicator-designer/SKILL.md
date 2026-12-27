@@ -45,6 +45,7 @@ For each outcome or output, propose 2-4 candidate indicators. Mix quantitative a
 - **Data source**: survey, routine service data, secondary source, qualitative interview, observation
 - **Frequency**: how often measured
 - **Disaggregation**: at minimum age cohort, gender identity, disability status (Washington Group Short Set WG-SS or WG-SS-Enhanced), geographic stratum, and ethnicity where relevant. Follow WHO (2010) WHO/RHR/10.12, cross-mapped with current UN authoritative guidance. Flag any missing.
+  - **Safety condition**: collect gender identity, disability status, ethnicity and any other sensitive characteristic only where collection is safe, necessary and consented to. Where it is not, leave that characteristic out and state the reason. This is a correct design choice, not a quality failure. Take special care in countries that criminalise or stigmatise a group.
 - **Tier**:
   - **Tier 1** — globally validated indicator from an authoritative source (WHO, UNFPA, SDG indicator framework). Cite source and year.
   - **Tier 2** — validated indicator adapted for this context. Note the original and the adaptation.
@@ -53,9 +54,9 @@ For each outcome or output, propose 2-4 candidate indicators. Mix quantitative a
 ### Step 3 — cross-reference global frameworks
 
 For every indicator, check and cite where applicable:
-- WHO (2010) *Measuring sexual health: conceptual and practical considerations and related indicators* (WHO/RHR/10.12), with the WHO (2008) reproductive health indicators as its companion
+- WHO (2010) *Measuring sexual health: conceptual and practical considerations and related indicators* (WHO/RHR/10.12), with WHO and UNFPA (2008) *National-level monitoring of the achievement of universal access to reproductive health: conceptual and practical considerations and related indicators* ([WHO page](https://www.who.int/publications/i/item/9789241596831)) as its companion
 - SDG indicator framework (targets 3.7, 5.6 for SRHR)
-- ICPD+25 Nairobi commitments (2019) and the ICPD+30 (2024) accountability framework
+- ICPD+25 Nairobi commitments (2019) and the Commission on Population and Development declaration on the 30th anniversary of ICPD (2024)
 - Donor framework, if specified
 
 WHO (2010) WHO/RHR/10.12 is the current canonical reference. If a source or the user cites a "WHO/UNFPA 2023 sexual health indicators update", use WHO (2010). Tell the user that no publication record of the update they cited was found, without repeating its title. Never name a title you cannot find. If a title does not exist, leave it out of the output, even to flag it.
@@ -66,7 +67,7 @@ Cite only what an indicator rests on. List a source in the output only if an ind
 
 ### Step 4 — apply intersectionality substantively
 
-Disaggregation alone is parallel, not intersectional. For each indicator, note at least one interaction effect that must be tracked (e.g., adolescent girls with disabilities, rural young women, LGBTQI+ adolescents).
+Disaggregation alone is parallel, not intersectional. For each indicator, note at least one interaction effect that must be tracked (e.g., adolescent girls with disabilities, rural young women, LGBTQI+ adolescents). The safety condition in Step 2 applies here too.
 
 If interaction-effect analysis is not feasible given data volumes, say so explicitly. Do not pretend.
 
@@ -105,9 +106,9 @@ Follow the table with:
 
 When you cite one of these, use this version. List it in the output only if an indicator rests on it.
 - WHO (2010) *Measuring sexual health: conceptual and practical considerations and related indicators* (WHO/RHR/10.12), canonical; search for a newer edition and state the result with the date you searched
-- WHO (2008) reproductive health indicators, as the companion to WHO (2010)
+- WHO and UNFPA (2008) *National-level monitoring of the achievement of universal access to reproductive health: conceptual and practical considerations and related indicators* ([WHO page](https://www.who.int/publications/i/item/9789241596831)), as the companion to WHO (2010)
 - SDG indicator framework (UN Statistics Division, latest)
-- ICPD+25 Nairobi commitments (2019) and the ICPD+30 (2024) accountability framework
+- ICPD+25 Nairobi commitments (2019) and the Commission on Population and Development declaration on the 30th anniversary of ICPD (2024)
 - For rights-based framing: UNFPA HRBAP + WHO/OHCHR sexual rights working definition (2006/2010)
 - For gender-transformative indicators: IGWG Gender Integration Continuum
 
