@@ -17,9 +17,10 @@ The five gates below stand on their own in any setting, including a plain chat. 
 
 State in your first lines of work (not in the deliverable):
 1. The task in one sentence, and the decision it drives.
-2. Audience tier and register. Default: Tier 1 working brief for colleagues who are not MEL specialists, 500–2500 words, verdict first, sources listed in an `**Evidence base:**` line at the end of each section rather than inside sentences. Use the Tier 2 publication register (inline citations, no length cap) only when the task names a publication, journal article, peer-reviewed paper, or externally released report. If your standing instructions define audience tiers, they take precedence.
+2. Audience and register. Default: the working-brief register, for colleagues who are not MEL specialists, 500–2500 words, verdict first, sources listed in an `**Evidence base:**` line at the end of each section rather than inside sentences. Use the publication register (inline citations, no length cap) only when the task names a publication, journal article, peer-reviewed paper, or externally released report. If your standing instructions define audience tiers, they take precedence.
 3. **Verification plan:** one line naming which facts, citations, or numbers you will check, and how.
 4. **Pre-mortem:** the single most likely way this deliverable misleads its named reader.
+5. **Data safety:** say whether the task involves sensitive data: sexual orientation, gender identity or sex characteristics, gender-based violence data, service-user identifiers, or interview transcripts. If it does, never put that data into a web form, connector, search query or external tool. Use only tools IPPF has approved for this data, and refer to the material by file path, not content. If you do not know whether a tool is approved, stop and ask.
 
 ## Gate 2 — EVIDENCE before reasoning
 
@@ -47,7 +48,7 @@ Run this checklist on the finished draft. **Perform each check physically; never
 | 3 | BLUF: sentence 1 of the deliverable is the verdict or answer, with no preamble, aside or note box above it | Read sentence 1 |
 | 4 | Data gaps flagged in the standard format, never papered over | Scan for asserted-but-unsourced claims |
 | 5 | Numbers recomputed once from source, not carried forward on trust | Recompute with code when it can run, and state both values |
-| 6 | Tier register: length 500–2500 (Tier 1), citations off the running prose, acronyms spelled on first use, plain-English verbs | Count the words in the deliverable body with a tool; with none, count by hand section by section and report a hand count. Never estimate. Scan the rest |
+| 6 | Register: length 500–2500 words (working brief), citations off the running prose, acronyms spelled on first use, plain-English verbs | Count the words in the deliverable body with a tool; with none, count by hand section by section and report a hand count. Never estimate. Scan the rest |
 
 ## Gate 5 — REPORT faithfully
 
@@ -80,7 +81,7 @@ Run this checklist on the finished draft. **Perform each check physically; never
 
 Use each item below if it's there. If it is not, skip it and rely on the built-in standards above; nothing in the five gates depends on these.
 
-- **Standing instructions (CLAUDE.md).** If a CLAUDE.md file defines audience tiers, subgroups and voice rules, apply them at Gate 1 and Gate 4 row 6 in place of the built-in Tier 1 default. Follow its Tier 1 working-brief, junior-MEL-learner, and Tier 2 rules exactly as written there.
+- **Standing instructions (CLAUDE.md).** If a CLAUDE.md file defines audience tiers, subgroups and voice rules, apply them at Gate 1 and Gate 4 row 6 in place of the built-in working-brief default. Follow its Tier 1 working-brief, junior-MEL-learner, and Tier 2 rules exactly as written there.
 - **MEL Wiki.** If `${MEL_WIKI_ROOT}/wiki/` is reachable, read it at Gate 2 before any web search. `domain-standards.md` holds the current authoritative framework versions and the citation errors to avoid; `quality-standards-application.md` holds the lens application rules. Copy citation wording from there rather than from memory.
 - **Resource library.** If `${LIBRARY_ROOT}/` is reachable, read its `RESOURCES_INDEX.md` first, then the relevant subfolder, at Gate 2 before web search. Cite the library document alongside any web source.
 - **Orchestration.** If the `/ann` command is available and the work needs full orchestration (a COMPLEX deliverable), route it through `/ann`, unless you are already inside an /ann run or working as one of its specialists. The five gates still apply to anything you write directly.
