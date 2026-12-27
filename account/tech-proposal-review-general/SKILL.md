@@ -112,7 +112,7 @@ Check:
 - If the vendor retains IP, what licence does the client receive? Is it perpetual? Can the client modify the tool?
 - Are there open-source components? What are their licences (and do any restrict commercial or organisational use)?
 - How is client data handled — where is it stored, who can access it, what are the deletion terms?
-- If personal data is involved (per Step 1): does the proposal reference data protection obligations?
+- If personal data is involved (per Step A1): does the proposal reference data protection obligations?
 
 Flag: "Vendor retains all IP" with no licence grant. SaaS tools where client data sits on vendor servers with no data processing terms. "IP assigned to client" language that contains a pre-existing materials carve-out broad enough to nullify the assignment. Silence on open-source licensing.
 
@@ -161,10 +161,14 @@ For each issue, state:
 
 ### Step A5: Calibrated flags based on context
 
-Apply these additional checks based on the calibration answers from Step 1.
+Apply these additional checks based on the calibration answers from Step A1.
 
 **If personal data is involved:**
 Flag any absence of: data processing agreement terms, sub-processor restrictions, breach notification provisions, and data deletion/return obligations. These are legal requirements under GDPR (EU/EEA) and equivalent frameworks elsewhere — not optional good practice.
+Also check whether data will be stored in, or accessed from, a country outside the European Economic Area (EEA), including by sub-processors and remote support staff. If so, flag the absence of a legal basis: an adequacy decision, or the European Commission's standard contractual clauses with a transfer impact assessment. If the proposal does not say where data is stored, flag that too.
+
+**If the tool includes AI, or the vendor uses AI to build it:**
+Flag any absence of: the names of the AI models and providers, where they process data, a commitment not to train AI models on client data, which outputs a person must check, and who meets each duty under the EU AI Act (the vendor as provider, or the client as deployer, the organisation that uses the system). Transparency duties (Article 50) have applied since 2 August 2026. Duties for stand-alone high-risk systems apply from 2 December 2027 (checked on 27 December 2026; search for the current dates before you use them).
 
 **If donor/grant funded:**
 Check whether the proposal or accompanying contract terms are consistent with the funder's IP requirements (some donors require open licensing or retain rights). Flag if the funding source is not named anywhere.
@@ -298,4 +302,3 @@ State a clear recommendation in the first sentence. Do not hedge. Then explain:
 4. What the recommended next step is (e.g. request clarification on issue X, then proceed to contract)
 
 If no vendor is contractable as proposed, say so directly and state what each would need to fix before resubmission.
-

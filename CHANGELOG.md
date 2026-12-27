@@ -2,6 +2,15 @@
 
 All notable changes to the Ann / Vi / Li / Researcher skill set are documented here.
 
+## [2026-12-27] — publish: tech-proposal-review-general
+
+**Skills affected:** tech-proposal-review-general
+
+### tech-proposal-review-general
+- **What changed:** AI and data-transfer checks; step references corrected to Step A1
+- **Why:** Ane edited the skill on claude.ai on 2026-12-27; the repo takes the live text so a later upload cannot undo it
+- **Before/after verdict:** no compare and no colleague test: text imported from the live claude.ai copy on Ane's go (2026-12-27); legal and citation content not re-verified at import
+
 ## [2026-12-27] — publish: tech-contract-development-general
 
 **Skills affected:** tech-contract-development-general
