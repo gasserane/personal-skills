@@ -2,6 +2,18 @@
 
 All notable changes to the Ann / Vi / Li / Researcher skill set are documented here.
 
+## [2026-12-27] — note: claims in the five imported skills checked
+
+**Skills affected:** indicator-designer, rfp-digital-services, tech-contract-development-general, tech-proposal-review-general
+
+- **Result:** no text changed. The dated legal claims and the WHO/UNFPA reference match the sources below. This closes the "not re-verified at import" remark in the entries of the same date.
+- **EU AI Act:** Article 50 applies from 2 August 2026; systems already on the market had until 2 December 2026 for Article 50(2). Annex III duties apply from 2 December 2027. Sources: [AI Act Service Desk timeline](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act); [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj), recital 40.
+- **GDPR Article 33:** 72 hours is the controller's deadline; the processor reports "without undue delay" ([text](https://gdpr-info.eu/art-33-gdpr/)). A change to 96 hours is a proposal, not law (secondary sources only).
+- **Standard contractual clauses:** [Implementing Decision (EU) 2021/914](https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj) is in force.
+- **Belgian software rights:** writing, modes of exploitation, scope, fee and duration are required when the author is a natural person ([economy ministry](https://economie.fgov.be/en/themes/intellectual-property/intellectual-property-rights/copyright-and-related-rights/copyright/intellectual-property-software/creation-computer-program/can-author-software-transfer)). An employer owns the rights in software its employees create, unless agreed otherwise. The page does not cover vendors that are companies; that sentence in the skill is drafting advice.
+- **WHO and UNFPA (2008):** title and year match the [WHO page](https://www.who.int/publications/i/item/9789241596831).
+- **ICPD30:** the skill describes the 2024 declaration without its formal title, *Declaration on the occasion of the thirtieth anniversary of the International Conference on Population and Development*. The title comes from a search result; the UN page did not load.
+
 ## [2026-12-27] — publish: tech-proposal-review-general
 
 **Skills affected:** tech-proposal-review-general
