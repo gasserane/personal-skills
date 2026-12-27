@@ -39,6 +39,11 @@ class Env:
         return self.claude_skills / "synced"
 
     @property
+    def plugins_synced_root(self) -> Path:
+        """Where uploaded claude.ai skills sync since they became one-skill plugins (seen 2026-12-27)."""
+        return self.claude_skills.parent / "plugins" / "synced"
+
+    @property
     def dist(self) -> Path:
         return self.repo / "dist"
 

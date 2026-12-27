@@ -72,7 +72,8 @@ def _cmd_verify(env: Env, a) -> int:
     else:
         raise PublishError("give a skill name or --all")
     if synced.active_account_dir(env) is None and not a.all_accounts:
-        raise PublishError("no synced folder for the signed-in claude.ai account under ~/.claude/skills/synced")
+        raise PublishError("no synced folder for the signed-in claude.ai account under ~/.claude/plugins/synced "
+                           "or ~/.claude/skills/synced")
     bad = False
     for n in names:
         rows = synced.verify(env, n, all_accounts=a.all_accounts)

@@ -51,6 +51,21 @@ def build_env(tmp: Path) -> Env:
     return Env(repo=repo, claude_skills=skills, claude_json=claude_json, work_folder=work)
 
 
+def plugin_copy(env: Env, account: str, name: str, text: str, generation: int | None = None,
+                updated: str = "2026-10-08T10:00:00Z", listed: bool = True) -> Path:
+    """A claude.ai upload in the plugin layout. listed=False leaves the folder out of the manifest."""
+    acct = env.plugins_synced_root / account
+    folder = acct / (f"{name}~g{generation}" if generation else name)
+    write(folder / "skills" / name / "SKILL.md", text)
+    mf = acct / "manifest.json"
+    data = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {"plugins": []}
+    if listed:
+        data["plugins"] = [p for p in data["plugins"] if p["name"] != name] + [
+            {"name": name, "updatedAt": updated, **({"generation": generation} if generation else {})}]
+    write(mf, json.dumps(data))
+    return folder
+
+
 def synced_copy(env: Env, account: str, name: str, text: str,
                 updated: str = "2026-10-08T10:00:00Z") -> Path:
     acct = env.synced_root / account

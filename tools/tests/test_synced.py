@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
-from helpers import git, make_skill, skill_text, synced_copy, write
+from helpers import git, make_skill, plugin_copy, skill_text, synced_copy, write
 from skillpub import synced
 
 
@@ -112,3 +112,49 @@ def test_freshness_skips_a_skill_it_cannot_read(env):
     msg = synced.freshness_message(env)
     assert "helper (mismatch)" in msg
     assert "twin" not in msg and "binary" not in msg
+
+
+def _commit(env, name="helper"):
+    git(env.repo, "add", "-A")
+    git(env.repo, "commit", "-q", "-m", f"feat: {name}")
+
+
+def test_plugin_layout_match_and_mismatch(env):
+    make_skill(env, "account", "helper")
+    plugin_copy(env, "org1_acc1", "helper", skill_text("helper"))
+    assert synced.verify(env, "helper")[0].status == "match"
+    plugin_copy(env, "org1_acc1", "helper", skill_text("helper", body="Old.\n"))
+    assert synced.verify(env, "helper")[0].status == "mismatch"
+
+
+def test_plugin_layout_manifest_generation_picks_the_live_folder(env):
+    make_skill(env, "account", "helper")
+    plugin_copy(env, "org1_acc1", "helper", skill_text("helper"))
+    plugin_copy(env, "org1_acc1", "helper", skill_text("helper", body="New.\n"), generation=2)
+    assert synced.verify(env, "helper")[0].status == "mismatch"  # the old folder matches; g2 is live
+
+
+def test_plugin_folder_absent_from_the_manifest_is_missing(env):
+    make_skill(env, "account", "helper")
+    plugin_copy(env, "org1_acc1", "helper", skill_text("helper"), listed=False)
+    assert synced.verify(env, "helper")[0].status == "missing"
+
+
+def test_plugin_layout_wins_over_a_stale_old_layout_copy(env):
+    make_skill(env, "account", "helper")
+    synced_copy(env, "org1_acc1", "helper", skill_text("helper", body="Old.\n"))
+    plugin_copy(env, "org1_acc1", "helper", skill_text("helper"))
+    assert synced.verify(env, "helper")[0].status == "match"
+    assert synced.dupes(env) == []
+
+
+def test_newer_on_claude_ai_never_advises_an_upload(env):
+    make_skill(env, "account", "helper")
+    _commit(env)
+    plugin_copy(env, "org1_acc1", "helper", skill_text("helper", body="Edited there.\n"),
+                generation=2, updated="2999-01-01T00:00:00Z")
+    msg = synced.freshness_message(env)
+    assert "Newer on claude.ai" in msg and "helper" in msg and "dist/" not in msg
+    plugin_copy(env, "org1_acc1", "helper", skill_text("helper", body="Older.\n"),
+                generation=2, updated="2000-01-01T00:00:00Z")
+    assert "helper (mismatch)" in synced.freshness_message(env)
