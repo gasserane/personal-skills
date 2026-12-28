@@ -81,6 +81,21 @@ It reads three config files in the map root, never in this repository, because t
 
 **Browser check of the web map.** The Chrome extension refuses a page opened straight from disk, so serve a copy from 127.0.0.1. Probe the port with curl first and assert a marker of the new build in the response (for example `id="zoom-in"`): on Windows a second server can bind a port while an older one keeps answering with the old file. Check every tooltip at full view and zoomed in. A Chrome window in the background draws only a few animation frames a second, so zoom transitions stall: wait until the zoom reaches the state you need, never a fixed sleep.
 
+## Moving to a new data year
+
+Use this when a source publishes a new year of rates (first done 2026-12-28 for the HIV rates). `publish.py swap` cannot do it alone: the hover-text pattern contains the two years, so `check` rejects the old decks as soon as the constants change. Work on copies until the map owner approves.
+
+1. **Read the new source first.** Note the first and last year in its table, the page numbers, the countries with no value and any data warning. If the old trend base year is no longer in the table, the base year must move too. Do not mix rates from two editions of the source, because a new edition can revise earlier years.
+2. **Ask the map owner two things.** Do the new rates go into a new edition, or into the current one as a one-time exception? Do they replace the old rate rows? Every new row needs a person's tick.
+3. **Change the code.** Set `RATE_YEAR` and `TREND_BASE_YEAR` in `register_deck_check.py`, move the fixture years in the tests, then run every `test_*.py`.
+4. **Build a staging copy.** Copy the map root (without `drop_in/`) and the decks to a scratch folder. Change the register there.
+5. **Edit the deck copy.** Values: hover texts, rate labels, rate and trend colours. Text: subtitles, legends, buttons, footnotes, alt text, sources and page numbers, speaker notes. Slides that place or sort countries by rate: chart positions, table order, bars. Then search the slides and notes for the old years, and look at every slide as an image: moved chart labels can overlap.
+6. **Update the evidence check workbook.** `publish.py check` does not read it. Update the values, years, page references and link targets by hand or script, and compare each line with the register.
+7. **Build and check in staging.** Build all outputs, run `check`, then plant one wrong rate in a second copy and confirm that `check` fails.
+8. **The map owner reviews the drafts** in a new folder under `review/`.
+9. **Go live after the yes.** Confirm that no live file changed since you copied it. Back up the decks, the evidence check and the register. Rename each old output to `<name>.superseded-<n>`. Place the approved files, rebuild `shape_inventory.csv` with `deck_shapes.py`, run `check` on the live folders, then record the approvals.
+10. **Test by hand.** Click the deck buttons in Slide Show and open both web pages in a browser.
+
 ## Other scripts here
 
 - `dropin_check.py`: checks one drop-in file against its contract (used by `check`).

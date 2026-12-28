@@ -2,6 +2,13 @@
 
 All notable changes to the Ann / Vi / Li / Researcher skill set are documented here.
 
+## [2026-12-28] — procedure: srhr-map, moving to a new data year
+
+**Skills affected:** srhr-map
+
+- **Change:** new section "Moving to a new data year" in `SKILL.md`: ten steps from reading the new source to going live, including the evidence check workbook, which `publish.py check` does not read.
+- **Why:** the first change of data year was done by hand, because the skill did not describe it.
+
 ## [2026-12-28] — data year: srhr-map moves to 2025 HIV rates
 
 **Skills affected:** srhr-map
