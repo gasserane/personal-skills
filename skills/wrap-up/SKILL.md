@@ -120,6 +120,8 @@ BRANCH INTEGRITY
 ```
 **SUSPICIOUS is not a verdict — inspect before you repeat the script's advice.** The script's own recovery text (`cherry-pick`, `reset --hard`, `push --force-with-lease`) is written for a loop hijack and is destructive. So before surfacing anything, run `git show --stat <sha>` on every commit it flagged and say plainly whether the content is work this session recognises. Never pass the reset advice through to Ane as the recommendation unless the script reports loop markers. Background: `<skill-dir>/references/git-recovery.md`.
 
+**List before you push (added 2026-12-28, /improve-system Run 10 item 2).** Run the branch check in its own command and read its exit code; a guardrail hook refuses a command that chains it to `git push`. Then list the commits ahead: `git log --format="%h | %ad | %s" "@{u}.."`. When another session's commits are among them, push only this session's commits, by id: `git push origin <sha>:<branch>`. A push by id also sends every commit below it, so when the other session's commit sits below yours, stop and ask Ane. Evidence: a 2026-12-28 session pushed past SUSPICIOUS before reading it, and three more that day recorded parallel sessions committing or pushing on the same branch.
+
 If both checks pass, state the branch you are about to commit to and continue.
 
 **Gate 3 — Sensitive-file scan (filename, then content).**
@@ -199,13 +201,15 @@ Optional follow-ups (enter to skip all):
   [1] Skill improvement — <skill>: <one-line change>
   [2] Save skill idea to backlog — <NEW|ENHANCE> <skill>
   [3] 3-line learning capture → journal
-  [4] Log token cost actual → cost-calibration-log
+  [4] Paste /cost → adds the actual to this session's cost-calibration-log row
 Reply with the numbers to run, or enter to skip.
 ```
 
-If only one loop triggers, ask its own one-line prompt directly. If none trigger, say nothing and end the wrap-up. Run accepted loops in the order 1, 2, 4, 3. Loop 3 runs last by design (the vault may be unreachable and it is the least critical); Loop 4 writes only to the work-folder repo, so it is safe to run before Loop 3.
+The Loop 4 **row** is not part of this prompt. It is written without asking, whatever Ane answers here (see Loop 4). Only the `/cost` paste is optional.
 
-**Where the steps are.** The sections below hold each loop's trigger and standing rules. The steps, write rules and confirm blocks are in `<skill-dir>/references/follow-ups.md`. Read a loop's section there only when Ane accepts that loop, and before writing anything for it. If the file is missing (older install), say so and skip the loop.
+If only one loop triggers, ask its own one-line prompt directly. If none trigger, ask nothing: write the Loop 4 row if one is due, and go on to Phase 6. Run accepted loops in the order 1, 2, 4, 3. Loop 3 runs last by design (the vault may be unreachable and it is the least critical); Loop 4 writes only to the work-folder repo, so it is safe to run before Loop 3.
+
+**Where the steps are.** The sections below hold each loop's trigger and standing rules. The steps, write rules and confirm blocks are in `<skill-dir>/references/follow-ups.md`. Read a loop's section there only when Ane accepts that loop (for Loop 4, whenever a row is due), and before writing anything for it. If the file is missing (older install), say so and skip the loop.
 
 ### Loop 1 — Skill-improvement capture (inline fix, this session)
 
@@ -231,7 +235,9 @@ For **NEW** and **ENHANCE**, if Ane accepts, read Loop 2 in `<skill-dir>/referen
 
 ### Loop 4 — Token-cost actual capture (closes the calibration gap)
 
-**Trigger.** The session appended, or should have appended, a row to `agent-improvements/cost-calibration-log.md`: a COMPLEX `/ann` run, or a system-improvement session (`/grade-system`, `/system-audit`, wiki expansion, specialist deployment, harness or P1/P2 budget work). Skip for conversation, trivia, light edits, and any session with no calibration row.
+**The row (every working session, written without asking; changed 2026-12-28, /improve-system Run 10 item 1).** Every wrap-up of a session that produced or changed a file for Ane writes one row in the work folder's `agent-improvements/cost-calibration-log.md`: one to three numbered signals, or `no correction`. Ask for the `/cost` paste only in the cases listed below; otherwise write `cost not asked`. No row for conversation only, for report-only mode, or where the log cannot be reached (say so in the report). Evidence: in 3 to 24 December plus 26 December 2026, 52 wrap-ups left 1 row, so DHIS2, HERA, survey, goals and Planning Tool work left no improvement signal.
+
+**The `/cost` paste — trigger.** A COMPLEX `/ann` run, or a system-improvement session (`/grade-system`, `/system-audit`, wiki expansion, specialist deployment, harness or P1/P2 budget work). In every other session, do not ask.
 
 **It re-triggers on every wrap-up, not only the first.** A figure pasted mid-session goes stale the moment work continues. On 2026-07-29 the row was written at 210k, then the session ran on to 269k through a branch move, a script fix and a second wrap-up, so the log understated that run by about a quarter and nothing flagged it. When a row for this session already carries a firm actual, do NOT treat the loop as done: offer it again, naming the figure already captured and the work done since, and on accept overwrite that row's `Actual` and `Variance` in place. Never append a second row for the same run. The last paste before the terminal closes is the true one.
 
@@ -295,6 +301,8 @@ Not yet specified — coming, but not yet sharp enough to ticket or ask
 
 Start in: <mode>. Lane: <Claude directly | /ann | /skill-name>.
 ```
+
+**Say where each statement was read (added 2026-12-28, /improve-system Run 10 item 5).** Each statement about the current state ends with the file or command it was read from, or with `not checked`. The next session checks the `not checked` ones before building on them. Example: `The hook covers Bash only (read from ~/.claude/settings.json)`; `Whether PowerShell commands reach it: not checked`. Evidence: seven rows between 2026-11-29 and 2026-12-28 record a handoff or spec that stated something untrue.
 
 **The decisions section carries the most value.** Ane's session efficiency protocol names re-deriving settled decisions as a top waste category, and a fresh session re-derives by default because it cannot see the conversation. State each locked decision WITH its reason: a decision without its reason gets re-argued the moment it looks inconvenient. The `recorded in` pointer names where the decision physically lives (roadmap file, decision log, wiki section), so the next session can zoom to the primary source instead of trusting this summary — a handoff gist is lossy by construction (adopted 2026-08-05, wayfinder scan).
 
