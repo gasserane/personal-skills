@@ -29,11 +29,11 @@ def register():
         row("XA1", "ippf_grant_streams_count", "4"), row("YB2", "ippf_grant_streams_count", "2"),
         row("XA1", "ippf_funding_streams", "1", "K1"), row("YB2", "ippf_funding_streams", "2", "K1, K2"),
         row("XA1", "ippf_funding_streams_partner", "K2", "K2 with Yoland (row 9)"),
-        row("XA1", "ecdc_hiv_diagnosis_rate", "2.0", year="2015"),
-        row("XA1", "ecdc_hiv_diagnosis_rate", "3.0", year="2024"),
+        row("XA1", "ecdc_hiv_diagnosis_rate", "2.0", year="2016"),
+        row("XA1", "ecdc_hiv_diagnosis_rate", "3.0", year="2025"),
         row("XA1", "ippf_bp_hiv_focus", "high"), row("XA1", "ippf_hiv_services", "12", "12 (note)"),
-        row("YB2", "ecdc_hiv_diagnosis_rate", "4.0", year="2015"),
-        row("YB2", "ecdc_hiv_diagnosis_rate", "2.0", year="2024"),
+        row("YB2", "ecdc_hiv_diagnosis_rate", "4.0", year="2016"),
+        row("YB2", "ecdc_hiv_diagnosis_rate", "2.0", year="2025"),
         row("YB2", "ippf_bp_hiv_focus", "not assessed"), row("YB2", "ippf_hiv_services", "0"),
     ]
 
@@ -49,8 +49,8 @@ TIPS = {
     "C": {"XA1": "Xaland: full member. Grants Jan to Aug 2026: Stream A. "
                  "Partner country on a joint Stream B grant led by Yoland.",
           "YB2": "Yoland: full member. Grants Jan to Aug 2026: Stream A, Stream B."},
-    "D": {"XA1": "Xaland: 2024 rate 3.0 per 100,000; trend +50% since 2015; plan focus: high; HIV services 2025: 12",
-          "YB2": "Yoland: 2024 rate 2.0 per 100,000; trend -50% since 2015; plan focus: not assessed; "
+    "D": {"XA1": "Xaland: 2025 rate 3.0 per 100,000; trend +50% since 2016; plan focus: high; HIV services 2025: 12",
+          "YB2": "Yoland: 2025 rate 2.0 per 100,000; trend -50% since 2016; plan focus: not assessed; "
                  "HIV services 2025: 0"},
 }
 NAME = {"XA1": "Xaland", "YB2": "Yoland"}
@@ -128,7 +128,7 @@ def main():
     record("unchanged_register_zero_rows", swaps == [] and structure == [], (swaps, structure))
 
     # --- one planted value change: exactly one swap row, the span replaced inside the tip ---
-    reg = set_value(register(), "YB2", "ecdc_hiv_diagnosis_rate", "2.2", year="2024")
+    reg = set_value(register(), "YB2", "ecdc_hiv_diagnosis_rate", "2.2", year="2025")
     swaps, structure, _ = pp.plan(reg, inventory(), CROSSWALK)
     want = TIPS["D"]["YB2"].replace("rate 2.0", "rate 2.2").replace("-50%", "-45%")
     record("planted_change_one_swap_row", len(swaps) == 1 and structure == [], (swaps, structure))
@@ -143,8 +143,8 @@ def main():
     record("within_class_tip_and_label", got == [("label", "5"), ("tip", "Xaland: 5 grant streams in 2026")]
            and structure == [], (got, structure))
 
-    # --- a rate label follows the 2024 rate ---
-    reg = set_value(register(), "XA1", "ecdc_hiv_diagnosis_rate", "3.3", year="2024")
+    # --- a rate label follows the 2025 rate ---
+    reg = set_value(register(), "XA1", "ecdc_hiv_diagnosis_rate", "3.3", year="2025")
     swaps, structure, _ = pp.plan(reg, inventory(), CROSSWALK)
     record("rate_label_swapped", ("rate_label", "3.3") in [(s["kind"], s["new"]) for s in swaps], swaps)
 
@@ -169,7 +169,7 @@ def main():
     record("focus_change_is_structure", any("YB2" in s for s in structure), structure)
 
     # --- a new invented country in the register: structure line, never a new shape ---
-    reg = register() + [row("ZC3", "ecdc_hiv_diagnosis_rate", "1.0", year="2024")]
+    reg = register() + [row("ZC3", "ecdc_hiv_diagnosis_rate", "1.0", year="2025")]
     swaps, structure, _ = pp.plan(reg, inventory(), CROSSWALK)
     record("new_country_is_structure", any("ZC3" in s for s in structure)
            and not any(s["shape_name"].endswith("Zcland") for s in swaps), structure)
@@ -180,7 +180,7 @@ def main():
     record("shape_without_register_row_is_structure", any("YB2" in s and "map A" in s for s in structure), structure)
 
     # --- review counts: titles always, plus review shapes of a changed country ---
-    reg = set_value(register(), "YB2", "ecdc_hiv_diagnosis_rate", "2.2", year="2024")
+    reg = set_value(register(), "YB2", "ecdc_hiv_diagnosis_rate", "2.2", year="2025")
     _, _, review = pp.plan(reg, inventory(), CROSSWALK)
     record("review_counts", review.get(("A", "title")) == 1 and review.get(("D", "chart")) == 1, review)
 
@@ -190,7 +190,7 @@ def main():
         write_csv(t / "inv.csv", inventory())
         write_csv(t / "cw.csv", [{"key": k, "label": v} for k, v in CROSSWALK])
         write_csv(t / "reg.csv", set_value(register(), "XA1", "ippf_grant_streams_count", "5"))
-        write_csv(t / "bad.csv", register() + [row("ZC3", "ecdc_hiv_diagnosis_rate", "1.0", year="2024")])
+        write_csv(t / "bad.csv", register() + [row("ZC3", "ecdc_hiv_diagnosis_rate", "1.0", year="2025")])
         args = ["--inventory", str(t / "inv.csv"), "--crosswalk", str(t / "cw.csv")]
         code = pp.main(["--register", str(t / "reg.csv"), "--out", str(t / "plan.csv")] + args)
         with open(t / "plan.csv", encoding="utf-8", newline="") as f:

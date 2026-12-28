@@ -1,7 +1,7 @@
 """Register-to-deck agreement check (SRHR map skill; spec section 8.5).
 
 Every country ScreenTip on every view of decks A to D must equal what the map register says.
-Map D trends are recomputed from the register's 2015 and 2024 rates, never read from a stored
+Map D trends are recomputed from the register's base-year and rate-year rates (TREND_BASE_YEAR, RATE_YEAR), never read from a stored
 row, so the check also proves the "computed at publish" rule. A withdrawn member must be absent
 from the membership and funding maps and must carry the withdrawal sentence on the HIV map.
 
@@ -26,7 +26,7 @@ C_TIP = re.compile(r"^[^:]+: (.+?)\. (?:Grants \w+ to \w+ \d{4}: (.+?)|No grant 
 C_PARTNER = re.compile(r"Partner country on a joint (.+?) grant led by (.+?)\.")
 # Map D: ONE rate year for every output (deck check, swap, web colour, legend, title, tooltip). The deck
 # sentences hold these years as fixed words, so moving to a newer year is a deck text change (phase e).
-RATE_YEAR, TREND_BASE_YEAR = "2024", "2015"
+RATE_YEAR, TREND_BASE_YEAR = "2025", "2016"
 D_RATE = re.compile(rf"{RATE_YEAR} rate:? (.+?)(?: per 100,000)?; trend:? (.+?)(?: since {TREND_BASE_YEAR})?[;.]")
 D_FOCUS = re.compile(r"plan focus: (.+?);")
 D_SERVICES = re.compile(r"HIV services 2025: (.+)$")
@@ -65,10 +65,10 @@ def _one(by, iso3, indicator, year=None):
 
 
 def _trend(by, iso3):
-    r15, r24 = _one(by, iso3, D_INDICATORS[0], TREND_BASE_YEAR), _one(by, iso3, D_INDICATORS[0], RATE_YEAR)
-    if not (r15 and r24):
+    base, last = _one(by, iso3, D_INDICATORS[0], TREND_BASE_YEAR), _one(by, iso3, D_INDICATORS[0], RATE_YEAR)
+    if not (base and last):
         return "no data"
-    return f"{round((float(r24['value']) / float(r15['value']) - 1) * 100):+d}%"
+    return f"{round((float(last['value']) / float(base['value']) - 1) * 100):+d}%"
 
 
 def compare(m: str, register_rows: list, tips: dict, names: dict, crosswalk: list) -> list:

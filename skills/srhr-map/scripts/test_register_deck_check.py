@@ -30,14 +30,14 @@ REG = [
     r("ONE", "ippf_funding_streams_partner", "K2", "K2 with Country Two (row 4)", 2026),
     r("TWO", "ippf_funding_streams", "0", "none", 2026, "Collaborative Partner"),
     r("GON", "ippf_funding_streams", "0", "none", 2026, "withdrawn"),
-    r("ONE", "ecdc_hiv_diagnosis_rate", "3.3", "3.3", 2015),
-    r("ONE", "ecdc_hiv_diagnosis_rate", "4.4", "4.4", 2024),
+    r("ONE", "ecdc_hiv_diagnosis_rate", "3.3", "3.3", 2016),
+    r("ONE", "ecdc_hiv_diagnosis_rate", "4.4", "4.4", 2025),
     r("ONE", "ippf_bp_hiv_focus", "high", "high", 2026),
     r("ONE", "ippf_hiv_services", "1035", "1,035 (2024: 1,261)", 2025),
     r("TWO", "ippf_bp_hiv_focus", "not assessed", "not assessed", 2026, "Collaborative Partner"),
     r("TWO", "ippf_hiv_services", "", "no service data (2024: no service data)", 2025, "Collaborative Partner"),
-    r("GON", "ecdc_hiv_diagnosis_rate", "9.3", "9.3", 2015, "withdrawn"),
-    r("GON", "ecdc_hiv_diagnosis_rate", "6.6", "6.6", 2024, "withdrawn"),
+    r("GON", "ecdc_hiv_diagnosis_rate", "9.3", "9.3", 2016, "withdrawn"),
+    r("GON", "ecdc_hiv_diagnosis_rate", "6.6", "6.6", 2025, "withdrawn"),
 ]
 TIPS = {
     "A": {"Country One": "Country One: MA with core grant", "Country Two": "Country Two: Collaborative Partner"},
@@ -45,11 +45,11 @@ TIPS = {
     "C": {"Country One": "Country One: full member. Grants Jan to Aug 2026: Stream one, part 1, Stream three. "
                          "Partner country on a joint Stream two grant led by Country Two.",
           "Country Two": "Country Two: Collaborative Partner. No grant stream Jan to Aug 2026."},
-    "D": {"Country One": "Country One: 2024 rate 4.4 per 100,000; trend +33% since 2015; plan focus: high; "
+    "D": {"Country One": "Country One: 2025 rate 4.4 per 100,000; trend +33% since 2016; plan focus: high; "
                          "HIV services 2025: 1,035",
-          "Country Two": "Country Two: 2024 rate: no data; trend: no data; plan focus: not assessed; "
+          "Country Two": "Country Two: 2025 rate: no data; trend: no data; plan focus: not assessed; "
                          "HIV services 2025: no service data",
-          "Country Gone": "Country Gone: 2024 rate 6.6 per 100,000; trend -29% since 2015. The MA withdrew "
+          "Country Gone": "Country Gone: 2025 rate 6.6 per 100,000; trend -29% since 2016. The MA withdrew "
                           "from the federation in 2026: no plan focus, no HIV services shown."},
 }
 
@@ -88,7 +88,7 @@ def main():
     record("focus_compared_regardless_of_tick", len(got) == 1 and "focus" in got[0], f"problems {got}")
 
     reg = [dict(x, value="3.0", value_display="3.0") if (x["iso3"], x["indicator_id"], x["reference_year"]) ==
-           ("ONE", "ecdc_hiv_diagnosis_rate", "2015") else x for x in REG]
+           ("ONE", "ecdc_hiv_diagnosis_rate", "2016") else x for x in REG]
     got = run("D", reg)
     record("trend_recomputed_from_register", len(got) == 1 and "trend" in got[0], f"problems {got}")
 

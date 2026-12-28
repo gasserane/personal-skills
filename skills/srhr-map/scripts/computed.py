@@ -1,7 +1,7 @@
 """Values computed from the map register at publish time (SRHR map skill, phase d; spec section 8.4).
 
 No number is typed into a deck, a title or a legend: legend counts are register rows per class,
-trends come from the 2015 and 2024 rates, and title strings come from templates that hold no digit.
+trends come from the base-year and rate-year rates, and title strings come from templates that hold no digit.
 The deck planner (publish_plan.py) and the later outputs call these same functions, so every output
 shows the same number.
 

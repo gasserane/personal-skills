@@ -2,6 +2,13 @@
 
 All notable changes to the Ann / Vi / Li / Researcher skill set are documented here.
 
+## [2026-12-28] — data year: srhr-map moves to 2025 HIV rates
+
+**Skills affected:** srhr-map
+
+- **Change:** `RATE_YEAR` is 2025 and `TREND_BASE_YEAR` is 2016 in `register_deck_check.py`. The 2026 ECDC/WHO report starts its rate table in 2016. The test fixtures move with the two constants.
+- **Use:** decks and registers that still hold 2024 rates now fail `publish.py check`. This is expected.
+
 ## [2026-12-27] — note: claims in the five imported skills checked
 
 **Skills affected:** indicator-designer, rfp-digital-services, tech-contract-development-general, tech-proposal-review-general

@@ -68,9 +68,9 @@ def main():
     except ValueError:
         record("legend_text_without_count_raises", True)
 
-    # --- trend computed from the 2015 and 2024 rates ---
-    d = [row("XA1", "ecdc_hiv_diagnosis_rate", "2.0", year="2015"), row("XA1", "ecdc_hiv_diagnosis_rate", "3.0",
-                                                                     year="2024")]
+    # --- trend computed from the 2016 and 2025 rates ---
+    d = [row("XA1", "ecdc_hiv_diagnosis_rate", "2.0", year="2016"), row("XA1", "ecdc_hiv_diagnosis_rate", "3.0",
+                                                                     year="2025")]
     record("trend_from_rates", cp.trend(d, "XA1") == "+50%", cp.trend(d, "XA1"))
     record("trend_no_data", cp.trend(d, "YB2") == "no data", cp.trend(d, "YB2"))
 
