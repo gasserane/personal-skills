@@ -33,9 +33,9 @@ Use these. Flag any alternative as below current standard.
 
 | Topic | Current standard | Supersedes | Notes |
 |---|---|---|---|
-| Contribution analysis | Mayne (2019) "Revisiting contribution analysis", *Canadian Journal of Program Evaluation* 34(2) | Mayne (2011) | Use "contribution plausibility" vocabulary, not earlier "contribution story" alone |
+| Contribution analysis | Mayne (2019) "Revisiting contribution analysis", *Canadian Journal of Program Evaluation* 34(2) | Mayne (2011) | Use "contribution plausibility" vocabulary (IPPF EN shorthand, not a term used by Mayne or Ton et al.), not earlier "contribution story" alone |
 | Feminist evaluation framing | Cornwall & Rivas (2015) *Third World Quarterly* 36(2) | — | Pair with Batliwala & Pittman (2010) for participatory design, Podems (2014) for positionality |
-| SRHR indicators | WHO/UNFPA Sexual Health Indicators (2023 revision) | 2015 edition | Cross-reference ICPD+25 (2019), SDG 3.7, 5.6 |
+| SRHR indicators | WHO (2010) *Measuring sexual health: conceptual and practical considerations and related indicators* (WHO/RHR/10.12) | — | No superseding edition found as of 2026-09-01. Do not cite "WHO/UNFPA Sexual Health Indicators (2023)": searches found no such publication. Cross-reference ICPD+25 (2019), SDG 3.7, 5.6 |
 | Rights-based approach | UNFPA HRBAP + UN Common Understanding HRBA (2003) | — | Pair with WHO/OHCHR sexual rights (2006/2010), UNFPA State of World Population 2021 |
 | Gender-transformative | IGWG Gender Integration Continuum | — | Pair with Rao & Kelleher (2005) for institutional change |
 | Theory of Change | Vogel (2012) DFID review | — | Feminist ToC: van Eerdewijk et al. (2017) KIT |
