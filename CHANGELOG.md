@@ -2,6 +2,15 @@
 
 All notable changes to the Ann / Vi / Li / Researcher skill set are documented here.
 
+## [2026-12-28] — correction: what Mayne (2019) says about contribution analysis
+
+**Skills affected:** ane-voice, mel-framework-citation, toc-builder
+
+- **Change:** the three skills no longer credit Mayne (2019) with ruling out rival explanations. The example sentences now name his own move, which is checking the theory of change against evidence. toc-builder cites Ton et al. (2026) for alternative explanations.
+- **Change:** mel-framework-citation gave a wrong title and journal for Mayne (2019). It now cites "Revisiting contribution analysis", *Canadian Journal of Program Evaluation* 34(2).
+- **Why:** Mayne calls the term "inappropriate in the context of complex causality" (2019, p. 175). Both texts were read on 2026-12-28.
+- **Still to do:** toc-builder on claude.ai needs a new upload.
+
 ## [2026-12-28] — procedure: srhr-map, moving to a new data year
 
 **Skills affected:** srhr-map

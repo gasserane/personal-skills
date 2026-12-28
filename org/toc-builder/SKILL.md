@@ -65,7 +65,7 @@ If these questions cannot be answered from what the user has given, mark the nod
 
 ### Step 5 — identify threats to the ToC
 
-Use the contribution analysis move (Mayne 2019): what alternative explanations would account for the expected change if the programme were not running? What other programmes, policies or trends are likely to contribute? Name them for this context.
+Discuss alternative explanations, as good contribution analysis practice asks (Ton et al. 2026, Steps 4 and 5): what else could account for the expected change if the programme were not running? What other programmes, policies or trends are likely to contribute? Name them for this context.
 
 ### Step 6 — define the contribution question
 
@@ -113,7 +113,7 @@ Search the web for every source you cite and link to the issuing body's own page
 Cite only what the ToC rests on. List a source in the output only where the ToC uses its analytic move. Never name a title you cannot find. When you cite one of these, use this version:
 - Vogel, I. (2012) *Review of the Use of 'Theory of Change' in International Development*. UK Department for International Development (DFID). [GOV.UK page](https://www.gov.uk/research-for-development-outputs/review-of-the-use-of-theory-of-change-in-international-development-review-report). Cite it for what makes a ToC rigorous: explicit assumptions, causal mechanisms, evidence for each hypothesis, a feedback loop.
 - van Eerdewijk, A., Wong, F., Vaast, C., Newton, J. et al. (2017) *White Paper: Conceptual Model of Women and Girls' Empowerment*. Royal Tropical Institute (KIT). [KIT page](https://www.kit.nl/institute/publication/white-paper-conceptual-model-of-women-and-girls-empowerment/). Cite it for empowerment as a change in power relations, used in Step 4.
-- Mayne, J. (2019) "Revisiting contribution analysis". *Canadian Journal of Program Evaluation* 34(2), 171–191. [doi.org/10.3138/cjpe.68004](https://doi.org/10.3138/cjpe.68004), open at the [journal page](https://ces.journals.uvic.ca/index.php/cjpe/article/view/284). Cite it for rival explanations (Step 5) and the contribution question (Step 6). Do not confuse it with Mayne (2012) "Contribution analysis: Coming of age?" in *Evaluation* 18(3), a different article.
+- Mayne, J. (2019) "Revisiting contribution analysis". *Canadian Journal of Program Evaluation* 34(2), 171–191. [doi.org/10.3138/cjpe.68004](https://doi.org/10.3138/cjpe.68004), open at the [journal page](https://ces.journals.uvic.ca/index.php/cjpe/article/view/284). Cite it for the contribution question (Step 6). Do not cite it for rival explanations: Mayne calls that term "inappropriate in the context of complex causality" (p. 175). For Step 5, cite Ton, Delahais, Koleros & Apgar (2026) *Quality Guidance for Contribution Analysis in Practice*, World Bank Independent Evaluation Group ([open PDF](https://openknowledge.worldbank.org/bitstreams/9417897f-2cf7-47e2-a1c8-a449c5399801/download)). Do not confuse it with Mayne (2012) "Contribution analysis: Coming of age?" in *Evaluation* 18(3), a different article.
 - Cornwall, A. and Rivas, A.-M. (2015) "From 'gender equality and women's empowerment' to global justice: reclaiming a transformative agenda for gender and development". *Third World Quarterly* 36(2), 396–415. [doi.org/10.1080/01436597.2015.1013341](https://doi.org/10.1080/01436597.2015.1013341). Cite it only when the ToC uses a feminist framing of empowerment as structural and political change.
 
 ## Writing rules

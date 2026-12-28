@@ -135,7 +135,7 @@ Scan for claims invoking a framework, statistic, guideline, or evidence without 
 - Never leave "research shows", "experts agree", "studies suggest" unsourced.
 
 **Placement (tier-specific):**
-- **Tier 1 working brief (default).** Move inline framework citations to an `**Evidence base:** [hyperlinked sources]` line at end of section. In the running text, name the analytic move, not the framework. Rewrite "applied Mayne (2019) revisited contribution analysis" to "tested whether the programme caused the outcome by ruling out rival explanations." Hyperlinks must lead to openly-accessible canonical sources where possible (publisher pages, institutional repositories, PMC, open PDFs); flag paywalled-only links as `⚠️ Paywalled — find open alternative`.
+- **Tier 1 working brief (default).** Move inline framework citations to an `**Evidence base:** [hyperlinked sources]` line at end of section. In the running text, name the analytic move, not the framework. Rewrite "applied Mayne (2019) revisited contribution analysis" to "tested whether the programme contributed to the change by checking each step of its theory of change against evidence." Hyperlinks must lead to openly-accessible canonical sources where possible (publisher pages, institutional repositories, PMC, open PDFs); flag paywalled-only links as `⚠️ Paywalled — find open alternative`.
 - **Tier 2 publication.** Keep inline `Author (year) Title, Section`. Name the framework AND its analytic move in the prose. Aggregator links (ResearchGate, academia.edu) only as supplementary alongside a canonical link.
 
 ### Pass 9 — Tier register check

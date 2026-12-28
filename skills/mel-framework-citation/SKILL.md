@@ -21,9 +21,9 @@ Every MEL/SRHR claim must carry author surname, year, and specific document titl
 
 Read the audience tier from the prompt's Standing instructions block (passed by Ann via Vi). If the tier is not stated, default to Tier 1 / colleague.
 
-- **Tier 1 working brief (default).** In the running text, name the analytic move, NOT the framework. Write "tested whether the programme caused the outcome by ruling out rival explanations," not "applied Mayne (2019) revisited contribution analysis." At the end of each section, append `**Evidence base:** [author (year) full title, section, hyperlink]; [next source]`. The full source list also appears in the `## Sources` section at end of document.
-- **Tier 1 / junior-MEL learner subgroup.** In the running text, name the framework AND the analytic move. Write "we tested rival explanations using Mayne (2019) revisited contribution analysis, because the programme operated alongside three other interventions." Append an annotated `**Evidence base:**` line: `Mayne (2019) [framework foundation, read first]; Lemire et al. (2020) [practitioner application, worked example]`. The annotation tells the learner what each source is for.
-- **Tier 2 publication.** In the running text, cite inline: `Mayne (2019) "Revisiting the Contribution Question", Evaluation 25(3)`. Use the same inline format throughout. The `## Sources` section appears at end of document.
+- **Tier 1 working brief (default).** In the running text, name the analytic move, NOT the framework. Write "tested whether the programme contributed to the change by checking each step of its theory of change against evidence," not "applied Mayne (2019) revisited contribution analysis." At the end of each section, append `**Evidence base:** [author (year) full title, section, hyperlink]; [next source]`. The full source list also appears in the `## Sources` section at end of document.
+- **Tier 1 / junior-MEL learner subgroup.** In the running text, name the framework AND the analytic move. Write "we checked each step of the theory of change against evidence, using Mayne (2019) revisited contribution analysis, because the programme operated alongside three other interventions." Append an annotated `**Evidence base:**` line: `Mayne (2019) [framework foundation, read first]; Lemire et al. (2020) [practitioner application, worked example]`. The annotation tells the learner what each source is for.
+- **Tier 2 publication.** In the running text, cite inline: `Mayne (2019) "Revisiting contribution analysis", Canadian Journal of Program Evaluation 34(2)`. Use the same inline format throughout. The `## Sources` section appears at end of document.
 
 Hyperlink rules below (canonical publisher pages, openly-accessible preferred) and recency rules apply to all tiers.
 
@@ -33,7 +33,7 @@ Use these. Flag any alternative as below current standard.
 
 | Topic | Current standard | Supersedes | Notes |
 |---|---|---|---|
-| Contribution analysis | Mayne (2019) "Revisiting the Contribution Question", *Evaluation* 25(3) | Mayne (2011) | Use "contribution plausibility" vocabulary, not earlier "contribution story" alone |
+| Contribution analysis | Mayne (2019) "Revisiting contribution analysis", *Canadian Journal of Program Evaluation* 34(2) | Mayne (2011) | Use "contribution plausibility" vocabulary, not earlier "contribution story" alone |
 | Feminist evaluation framing | Cornwall & Rivas (2015) *Third World Quarterly* 36(2) | — | Pair with Batliwala & Pittman (2010) for participatory design, Podems (2014) for positionality |
 | SRHR indicators | WHO/UNFPA Sexual Health Indicators (2023 revision) | 2015 edition | Cross-reference ICPD+25 (2019), SDG 3.7, 5.6 |
 | Rights-based approach | UNFPA HRBAP + UN Common Understanding HRBA (2003) | — | Pair with WHO/OHCHR sexual rights (2006/2010), UNFPA State of World Population 2021 |
