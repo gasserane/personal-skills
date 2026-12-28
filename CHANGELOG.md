@@ -2,6 +2,15 @@
 
 All notable changes to the Ann / Vi / Li / Researcher skill set are documented here.
 
+## [2026-12-29] — publish: toc-builder
+
+**Skills affected:** toc-builder
+
+### toc-builder
+- **What changed:** Mayne (2019) is cited for the contribution question only; Step 5 on alternative explanations now cites Ton et al. (2026)
+- **Why:** Mayne (2019, p. 175) calls the term rival explanations inappropriate in the context of complex causality
+- **Before/after verdict:** same: AI reviewer verdict, delegated by Ane (blind, fresh agent, no access to the key): same structure, pathway and riskiest assumption; differences are normal variation between two runs. Both exceed the 1,200-word limit. (run 2026-12-29); colleague-condition test NOT RUN, skipped by the owner: citation correction only, no change to the workflow
+
 ## [2026-12-28] — correction: what Mayne (2019) says about contribution analysis
 
 **Skills affected:** ane-voice, mel-framework-citation, toc-builder
