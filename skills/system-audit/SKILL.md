@@ -175,6 +175,8 @@ Use this template:
 ## What NOT to do
 
 - Do not auto-execute fixes. Ane reviews and runs each one.
+- Do not call a line stale, leftover or outdated before reading its history: `git log -L <line>,<line>:<file>` or `git log -- <file>` in the repo that owns it. A clause that looks obsolete may be a recorded decision (2026-12-28: finding 10 flagged a deliberate `ane-voice` lane clause and had to be withdrawn).
+- Do not pass on a script's instruction to Ane, such as an upload reminder, before opening the file it names (2026-12-28: the sync script asked for an upload of a README whose own table says not to upload it).
 - Do not flag known deferred items as new issues. Cross-check `agent-improvements/system-audit-*.md` and `audit-drift-*.md` for what is already documented and accepted.
 - Do not duplicate the harness output. If `python tests/run_tests.py` covers a check statically, just report the harness result; do not re-derive the finding.
 - Do not produce a grade. That is `/grade-system`.
