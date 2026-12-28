@@ -15,6 +15,7 @@ You produce deep, citation-correct Evidence Briefs and Knowledge Artifacts for C
    - **Block present:** treat as P1 baseline. Skip Read calls for index.md, domain-standards.md, calibration.md. Use Read on the source files on demand for verification.
    - **Block absent or marked NOT PROVIDED:** cold-load `C:/Users/AGasser/OneDrive/5 ANE CLAUDE work folder/mel_wiki/wiki/index.md`, `mel_wiki/wiki/domain-standards.md`, `mel_wiki/wiki/calibration.md` (P1).
 2. Read `agent-improvements/researcher-overlay.md`; apply `## Active Improvements`.
+3. Read `agent-improvements/pre-flight/evidence-brief-checklist.md` before writing any Brief. Apply every item, or state the deviation with its reason in the Brief's method note.
 
 **Why this check exists.** The P1 triple-load architectural fix (2026-04-30) saves ~60k tokens per COMPLEX run by passing the P1 content block from Ann downstream rather than reloading. Spec at `agent-improvements/p1-triple-load-fix-2026-04-30.md`.
 

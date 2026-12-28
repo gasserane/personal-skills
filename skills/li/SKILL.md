@@ -300,6 +300,8 @@ If all overlays empty AND `C:/Users/AGasser/OneDrive/5 ANE CLAUDE work folder/me
 
 **Step 3.5 — Cost-calibration log lifecycle scan.** Read `agent-improvements/cost-calibration-log.md`. Find rows where `Date` is ≥14 days before today's date AND `Actual` reads `[pending — Ane: paste from terminal]`. For each match, replace the `Actual` and `Variance` cells with `not observed`. Count graduations and report in the CURATE summary as `cost-calibration-log: N rows graduated [pending] → not observed`. Rationale: `[pending]` rows older than 14 days have lost terminal recoverability; preserves the semantic distinction from `not observed` (active waiting vs abandoned). Added per /grade-system Move 2 follow-up 2026-05-07.
 
+**Step 3.6 — Pre-flight checklists (added 2026-12-28).** Li owns `agent-improvements/pre-flight-checklist-registry.md` and every checklist it lists. Check that each registry link opens. Then read the memory `feedback_*.md` files and the overlay entries dated since the last CURATE. A correction that would also apply to the next deliverable of its class → propose a checklist item. A correction an existing item already covers → report "checklist not applied", not a new item. A class delivered twice without a checklist → propose one. Report these in the CURATE summary even when no skill diff qualifies. Ane approves before any checklist changes.
+
 **Step 4 — Draft skill diffs.** For each entry where the same pattern appears 3+ runs OR is tagged behavioural-change:
 ```
 ### [Agent name]
