@@ -71,7 +71,7 @@ For each dimension: assign a grade. Each must be defensible from the evidence co
 
 Then answer two graph-shape questions explicitly. The orchestration is an agent graph (jobs, arrows, shared state files, checkers, human gates); fold both answers into the Reliability grade and raise any "no" as a Step 5 risk.
 
-1. **Is every checker separated from its writer?** qa-reviewer and reader-position-reviewer carry no Write/Edit tools by design; verify that stays true, and that any newly added reviewer or QA skill also reviews without writing. A checker that can edit the product it reviews is a graph defect, whatever its prose quality.
+1. **Is every checker separated from its writer?** qa-reviewer and reader-position-reviewer carry Write but no Edit, by design. A hook in each agent's frontmatter (`returns_only_guard.py`) lets Write create a new file or write under the system temp folder, and denies overwriting any other existing file. Verify that the hook is declared in both agents and that the script exists (the hook allows every Write when the script is missing), and that any newly added reviewer or QA skill cannot alter the product it reviews. A checker that can edit the product it reviews is a graph defect, whatever its prose quality.
 2. **Is each human gate placed where mistakes are expensive, not where convenient?** Map where Ane's approval is requested (plan approval, pre-publish, pre-overwrite) against where an error would actually cost her (outward-facing sends, destructive writes, donor-visible content). A gate at a cheap step with none at an expensive step is a misplacement; the Run 4 post-decision-Q&A overrun was this symptom.
 
 ### Step 4 — Apply OECD-DAC adapted (6 criteria)
