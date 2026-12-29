@@ -305,6 +305,8 @@ Proposed fix: [which agent, what to change]
 
 **Extraction without truncation.** Extract WITHOUT character truncation. Verify byte count vs file size (a 318KB DOCX should yield 100K+ chars; if 30K, re-extract). Avoid `[:N]` slicing on cell content. Forced summarisation must be visible to Ane with truncation flagged.
 
+**Office sources: extract to text before spawning a reviewer.** Subagents without Bash, qa-reviewer among them, cannot open a .docx, .xlsx or .pptx. When the product quotes or cites an Office file, extract a copy of it to a text file first and put that path in the reviewer's brief, so quotes and section references are checked against the source inside the review. Evidence (2026-12-29, `marginalisation-practice-pack`): the reviewer listed the toolkit quotes as unchecked, the check ran after the verdict, and one of its proposed fixes proved unnecessary.
+
 **Pre-claim Grep verification.** Before any "X is missing from [source]" claim, run ≥2 Grep passes on full extracted content using related keywords. Failed verification → downgrade to "based on extracted content, may not address X" or remove. Narrate verification chain visibly.
 
 **Suspended implement-don't-propose for file-modifying outputs.** For outputs that modify user files (track changes, rewrites, insertions): propose findings first, get user confirmation, then implement. qa-reviewer fires after specialist analysis but before user approval — does not substitute for user confirmation here.
